@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SwiftCart – Best Collection For You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+    }
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, h2, .logo { font-family: 'Playfair Display', serif; }
+
+    /* Navbar scroll shadow */
+    #navbar { transition: box-shadow .3s; }
+
+    /* Hero overlay gradient */
+    .hero-overlay {
+      background: linear-gradient(90deg, rgba(15,15,25,0.78) 40%, rgba(15,15,25,0.18) 100%);
+    }
+
+    /* Feature card hover */
+    .feature-card { transition: transform .25s, box-shadow .25s; }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(79,70,229,.13); }
+
+    /* Product card hover */
+    .product-card { transition: transform .25s, box-shadow .25s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+    .product-card img { transition: transform .4s; }
+    .product-card:hover img { transform: scale(1.05); }
+
+    /* Btn */
+    .btn-primary {
+      background: var(--indigo);
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--indigo-dark); transform: scale(1.03); }
+
+    /* Cart badge bounce */
+    @keyframes badge-pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+    .badge-pop { animation: badge-pop .4s ease; }
+
+    /* Mobile menu transition */
+    #mobile-menu { transition: max-height .35s ease, opacity .3s; }
+
+    /* Section fade-in on scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="#" class="logo text-2xl font-extrabold text-indigo-600 tracking-tight">SwiftCart</a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+      <li><a href="#home" class="text-indigo-600 font-semibold">Home</a></li>
+      <li><a href="#trending" class="hover:text-indigo-600 transition-colors">Products</a></li>
+      <li><a href="#features" class="hover:text-indigo-600 transition-colors">About</a></li>
+      <li><a href="#footer" class="hover:text-indigo-600 transition-colors">Contact</a></li>
+    </ul>
+
+    <!-- Cart + Hamburger -->
+    <div class="flex items-center gap-4">
+      <!-- Cart -->
+      <button id="cart-btn" onclick="cartClick()" class="relative p-2 hover:bg-indigo-50 rounded-full transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 6h13M7 13L5.4 5M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span id="cart-badge" class="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+      </button>
+      <!-- Hamburger -->
+      <button id="menu-btn" onclick="toggleMenu()" class="md:hidden p-2 hover:bg-gray-100 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 opacity-0 bg-white border-t border-gray-100">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium text-gray-700">
+      <li><a href="#home" onclick="toggleMenu()" class="block hover:text-indigo-600">Home</a></li>
+      <li><a href="#trending" onclick="toggleMenu()" class="block hover:text-indigo-600">Products</a></li>
+      <li><a href="#features" onclick="toggleMenu()" class="block hover:text-indigo-600">About</a></li>
+      <li><a href="#footer" onclick="toggleMenu()" class="block hover:text-indigo-600">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="home" class="relative min-h-[88vh] flex items-center pt-16 overflow-hidden">
+  <!-- Background Image (Unsplash – shopping/fashion) -->
+  <img
+    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&auto=format&fit=crop&q=80"
+    alt="Shopping hero"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+  />
+  <div class="hero-overlay absolute inset-0"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-24">
+    <p class="text-indigo-300 text-sm font-semibold tracking-widest uppercase mb-3 reveal">New Season 2025</p>
+    <h1 class="text-white text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight max-w-xl reveal" style="transition-delay:.1s">
+      Best Collection<br/>For You
+    </h1>
+    <p class="text-gray-300 mt-5 max-w-md text-base sm:text-lg reveal" style="transition-delay:.2s">
+      Discover the latest trends in fashion, electronics, and more. Shop with confidence and style at SwiftCart.
+    </p>
+    <a href="#trending" class="btn-primary inline-block mt-8 px-8 py-3.5 text-white font-semibold rounded-lg shadow-lg reveal" style="transition-delay:.3s">
+      Shop Now →
+    </a>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section id="features" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Why Choose Us</h2>
+      <p class="text-gray-500 mt-3 text-base max-w-xl mx-auto">We provide the best shopping experience with top-notch services.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Fast Delivery -->
+      <div class="feature-card bg-white rounded-2xl p-6 border border-gray-100 reveal">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-base mb-2">Fast Delivery</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Get your orders delivered to your doorstep quickly and efficiently.</p>
+      </div>
+
+      <!-- 24/7 Support -->
+      <div class="feature-card bg-white rounded-2xl p-6 border border-gray-100 reveal" style="transition-delay:.1s">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-base mb-2">24/7 Support</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Our support team is available around the clock to assist you.</p>
+      </div>
+
+      <!-- Secure Payment -->
+      <div class="feature-card bg-white rounded-2xl p-6 border border-gray-100 reveal" style="transition-delay:.2s">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-base mb-2">Secure Payment</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Experience safe and secure transactions with our encrypted payment systems.</p>
+      </div>
+
+      <!-- Easy Returns -->
+      <div class="feature-card bg-white rounded-2xl p-6 border border-gray-100 reveal" style="transition-delay:.3s">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-base mb-2">Easy Returns</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Not satisfied? Return your products easily within 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRENDING ===================== -->
+<section id="trending" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-10 reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Trending Now</h2>
+      <p class="text-gray-500 mt-2 text-sm">Handpicked top-rated picks just for you</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Product 1 -->
+      <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 reveal">
+        <div class="overflow-hidden h-56 bg-white flex items-center justify-center p-4">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop&q=80" alt="Backpack" class="h-48 object-contain"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">Men's Clothing</span>
+            <span class="text-xs text-gray-500 flex items-center gap-1">
+              <svg class="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.518 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118L2.049 10.1c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.518-4.674z"/></svg>
+              3.9 (120)
+            </span>
+          </div>
+          <h3 class="font-semibold text-gray-900 text-sm leading-snug mb-1">Fjallraven – Foldsack No. 1 Backpack, Fits 15 Laptops</h3>
+          <p class="text-indigo-600 font-bold text-lg mb-4">$109.95</p>
+          <div class="flex gap-2">
+            <button onclick="openDetails('Fjallraven Backpack','$109.95')" class="flex-1 border border-gray-300 rounded-lg py-2 text-sm font-medium text-gray-700 hover:border-indigo-400 hover:text-indigo-600 transition-colors flex items-center justify-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              Details
+            </button>
+            <button onclick="addToCart()" class="flex-1 btn-primary text-white rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 reveal" style="transition-delay:.1s">
+        <div class="overflow-hidden h-56 bg-white flex items-center justify-center p-4">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80" alt="T-Shirt" class="h-48 object-contain"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">Men's Clothing</span>
+            <span class="text-xs text-gray-500 flex items-center gap-1">
+              <svg class="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.518 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118L2.049 10.1c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.518-4.674z"/></svg>
+              4.1 (259)
+            </span>
+          </div>
+          <h3 class="font-semibold text-gray-900 text-sm leading-snug mb-1">Mens Casual Premium Slim Fit T-Shirts</h3>
+          <p class="text-indigo-600 font-bold text-lg mb-4">$22.3</p>
+          <div class="flex gap-2">
+            <button onclick="openDetails('Slim Fit T-Shirts','$22.3')" class="flex-1 border border-gray-300 rounded-lg py-2 text-sm font-medium text-gray-700 hover:border-indigo-400 hover:text-indigo-600 transition-colors flex items-center justify-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              Details
+            </button>
+            <button onclick="addToCart()" class="flex-1 btn-primary text-white rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 reveal" style="transition-delay:.2s">
+        <div class="overflow-hidden h-56 bg-white flex items-center justify-center p-4">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&auto=format&fit=crop&q=80" alt="Jacket" class="h-48 object-contain"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">Men's Clothing</span>
+            <span class="text-xs text-gray-500 flex items-center gap-1">
+              <svg class="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.518 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118L2.049 10.1c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.518-4.674z"/></svg>
+              4.7 (500)
+            </span>
+          </div>
+          <h3 class="font-semibold text-gray-900 text-sm leading-snug mb-1">Mens Cotton Jacket</h3>
+          <p class="text-indigo-600 font-bold text-lg mb-4">$55.99</p>
+          <div class="flex gap-2">
+            <button onclick="openDetails('Mens Cotton Jacket','$55.99')" class="flex-1 border border-gray-300 rounded-lg py-2 text-sm font-medium text-gray-700 hover:border-indigo-400 hover:text-indigo-600 transition-colors flex items-center justify-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              Details
+            </button>
+            <button onclick="addToCart()" class="flex-1 btn-primary text-white rounded-lg py-2 text-sm font-medium flex items-center justify-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="py-16 bg-indigo-600">
+  <div class="max-w-2xl mx-auto px-6 text-center reveal">
+    <h2 class="text-white text-3xl font-extrabold mb-3">Get Exclusive Deals 🎁</h2>
+    <p class="text-indigo-200 mb-8 text-sm">Subscribe to our newsletter and never miss a sale.</p>
+    <form onsubmit="subscribeNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input id="newsletter-email" type="email" placeholder="Enter your email" required
+        class="flex-1 px-4 py-3 rounded-lg text-gray-800 text-sm outline-none focus:ring-2 focus:ring-white"/>
+      <button type="submit" class="bg-white text-indigo-700 font-semibold px-6 py-3 rounded-lg text-sm hover:bg-indigo-50 transition-colors whitespace-nowrap">
+        Subscribe
+      </button>
+    </form>
+    <p id="newsletter-msg" class="text-white text-sm mt-4 hidden">🎉 Thanks for subscribing!</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="footer" class="bg-gray-900 text-gray-400 pt-14 pb-8">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+    <!-- Brand -->
+    <div>
+      <a href="#" class="logo text-2xl font-extrabold text-indigo-400">SwiftCart</a>
+      <p class="text-sm mt-4 leading-relaxed text-gray-500">Your one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Quick Links</h4>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#home" class="hover:text-indigo-400 transition-colors">Home</a></li>
+        <li><a href="#trending" class="hover:text-indigo-400 transition-colors">Products</a></li>
+        <li><a href="#features" class="hover:text-indigo-400 transition-colors">About</a></li>
+        <li><a href="#footer" class="hover:text-indigo-400 transition-colors">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div>
+      <h4 class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Support</h4>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#" class="hover:text-indigo-400 transition-colors">FAQ</a></li>
+        <li><a href="#" class="hover:text-indigo-400 transition-colors">Shipping</a></li>
+        <li><a href="#" class="hover:text-indigo-400 transition-colors">Returns</a></li>
+        <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+    <div>
+      <h4 class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Follow Us</h4>
+      <div class="flex gap-3 flex-wrap">
+        <!-- Facebook -->
+        <a href="#" class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <!-- Twitter/X -->
+        <a href="#" class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+          <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#" class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <!-- Mail -->
+        <a href="#" class="w-9 h-9 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors">
+          <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 border-t border-gray-800 pt-6 text-center text-xs text-gray-600">
+    © 2025 SwiftCart, Inc. All rights reserved.
+  </div>
+</footer>
+
+<!-- ===================== DETAIL MODAL ===================== -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl text-center">
+    <h3 class="text-xl font-bold text-gray-900 mb-1" id="modal-title"></h3>
+    <p class="text-indigo-600 font-bold text-2xl mb-4" id="modal-price"></p>
+    <p class="text-gray-500 text-sm mb-6">Premium quality product with great reviews from our customers. Free shipping on orders above $50.</p>
+    <div class="flex gap-3">
+      <button onclick="closeModal()" class="flex-1 border border-gray-300 rounded-lg py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50">Close</button>
+      <button onclick="addToCart(); closeModal()" class="flex-1 btn-primary text-white rounded-lg py-2.5 text-sm font-semibold">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 bg-gray-900 text-white text-sm px-5 py-3 rounded-xl shadow-xl translate-y-20 opacity-0 transition-all duration-300">
+  🛒 Added to cart!
+</div>
+
+<script>
+  /* ---- Cart ---- */
+  let cartCount = 0;
+  function addToCart() {
+    cartCount++;
+    const badge = document.getElementById('cart-badge');
+    badge.textContent = cartCount;
+    badge.classList.remove('hidden');
+    badge.classList.add('badge-pop');
+    setTimeout(() => badge.classList.remove('badge-pop'), 400);
+    showToast();
+  }
+
+  function cartClick() {
+    showToast('🛒 Cart has ' + cartCount + ' item(s)');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg || '🛒 Added to cart!';
+    t.classList.remove('translate-y-20','opacity-0');
+    setTimeout(() => t.classList.add('translate-y-20','opacity-0'), 2000);
+  }
+
+  /* ---- Mobile menu ---- */
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const m = document.getElementById('mobile-menu');
+    m.style.maxHeight = menuOpen ? '300px' : '0';
+    m.style.opacity = menuOpen ? '1' : '0';
+  }
+
+  /* ---- Modal ---- */
+  function openDetails(name, price) {
+    document.getElementById('modal-title').textContent = name;
+    document.getElementById('modal-price').textContent = price;
+    const modal = document.getElementById('modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+  function closeModal() {
+    const modal = document.getElementById('modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  /* ---- Newsletter ---- */
+  function subscribeNewsletter(e) {
+    e.preventDefault();
+    document.getElementById('newsletter-msg').classList.remove('hidden');
+    document.getElementById('newsletter-email').value = '';
+  }
+
+  /* ---- Scroll reveal ---- */
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  /* ---- Navbar shadow on scroll ---- */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow = window.scrollY > 10 ? '0 2px 16px rgba(0,0,0,.08)' : 'none';
+  });
+</script>
+</body>
+</html>
